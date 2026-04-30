@@ -1,7 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useLanguage } from '@/components/LanguageProvider'
 import { siteCopy } from '@/lib/siteCopy'
 
@@ -25,21 +24,18 @@ export default function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex h-18 items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto flex h-[88px] items-center justify-between px-4 sm:h-[104px] sm:px-6 lg:h-[118px] lg:px-8">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative h-10 w-[116px] overflow-hidden transition-all duration-300 group-hover:scale-[1.02] sm:h-12 sm:w-[138px] lg:h-14 lg:w-[164px]">
-            <Image
-              src="/betmat-logo.png"
+          <div className="relative h-[66px] w-[192px] overflow-hidden transition-all duration-300 group-hover:scale-[1.02] sm:h-[88px] sm:w-[252px] lg:h-[112px] lg:w-[328px]">
+            <img
+              src="/betmat-logo-xs.png?v=20260501"
               alt="BetMat Logo"
-              fill
-              sizes="(min-width: 1024px) 164px, (min-width: 640px) 138px, 116px"
-              className="object-contain"
-              priority
+              className="h-full w-full object-contain"
             />
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8 rounded-full border border-white/8 bg-white/[0.02] px-6 py-3 backdrop-blur-xl">
+        <nav className="hidden lg:flex items-center gap-7 self-center rounded-full border border-white/8 bg-white/[0.02] px-6 py-3.5 backdrop-blur-xl">
           {copy.navLinks.map((l: { label: string; href: string }) => (
             <Link
               key={l.href}
@@ -52,14 +48,14 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
-          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+        <div className="hidden lg:flex items-center self-center gap-3.5">
+          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1.5">
             {(['el', 'en'] as const).map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setLanguage(option)}
-                className={`rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] transition ${language === option ? 'bg-brand-accent text-brand-bg' : 'text-brand-muted hover:text-white'}`}
+                className={`rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.18em] transition ${language === option ? 'bg-brand-accent text-brand-bg' : 'text-brand-muted hover:text-white'}`}
                 aria-label={`${copy.languageLabel}: ${option.toUpperCase()}`}
               >
                 {option.toUpperCase()}
@@ -70,7 +66,7 @@ export default function Navbar() {
             href="https://t.me/betmatfree"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] text-white text-sm font-semibold hover:border-brand-accent/40 hover:text-brand-accent transition-colors"
+            className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-accent/40 hover:text-brand-accent"
           >
             {copy.freeTips}
           </Link>
@@ -78,20 +74,22 @@ export default function Navbar() {
             href="https://t.me/andreasmatt4"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-brand-accent text-brand-bg text-sm font-black hover:shadow-glow-green transition-all duration-300"
+            className="rounded-full bg-brand-accent px-5 py-3 text-sm font-black text-brand-bg transition-all duration-300 hover:shadow-glow-green"
           >
             {copy.vipAccess}
           </Link>
         </div>
 
         <button
-          className="lg:hidden text-white p-1"
+          className="lg:hidden inline-flex h-12 w-12 shrink-0 items-center justify-center text-white"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={copy.mobileMenuLabel}
         >
-          <div className={`w-6 h-0.5 bg-white mb-1.5 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <div className={`w-6 h-0.5 bg-white mb-1.5 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-          <div className={`w-6 h-0.5 bg-white transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          <div className="relative h-4 w-6">
+            <div className={`absolute left-0 top-0 h-0.5 w-6 bg-white transition-all ${menuOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
+            <div className={`absolute left-0 top-[7px] h-0.5 w-6 bg-white transition-all ${menuOpen ? 'opacity-0' : ''}`} />
+            <div className={`absolute left-0 top-[14px] h-0.5 w-6 bg-white transition-all ${menuOpen ? '-translate-y-[7px] -rotate-45' : ''}`} />
+          </div>
         </button>
       </div>
 
