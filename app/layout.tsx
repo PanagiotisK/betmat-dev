@@ -44,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="el" className="dark">
+    <html lang="en" className="dark">
       <body className={`${inter.variable} ${rajdhani.variable} bg-brand-bg text-white antialiased`}>
         <LanguageProvider>
           <SiteContentProvider>{children}</SiteContentProvider>

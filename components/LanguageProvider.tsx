@@ -12,7 +12,7 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<SiteLanguage>('el')
+  const [language, setLanguage] = useState<SiteLanguage>('en')
 
   useEffect(() => {
     const storedLanguage = window.localStorage.getItem('betmat-language')
