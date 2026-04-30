@@ -37,6 +37,8 @@ export default function TelegramCTA() {
               href="https://t.me/andreasmatt4"
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-id="telegram-vip"
+              data-analytics-label="Telegram VIP CTA"
               className="group relative w-full overflow-hidden rounded-full bg-brand-accent px-6 py-4 text-brand-bg shadow-glow-green transition-all duration-300 hover:scale-[1.02] sm:w-auto sm:px-8 text-base font-black sm:text-lg"
             >
               <span className="relative z-10">{copy.vip}</span>
@@ -45,6 +47,8 @@ export default function TelegramCTA() {
               href="https://t.me/betmatfree"
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-id="telegram-free"
+              data-analytics-label="Telegram Free CTA"
               className="w-full rounded-full border border-white/10 bg-white/[0.03] px-6 py-4 text-white transition-all duration-300 hover:border-brand-accent/40 hover:text-brand-accent sm:w-auto sm:px-8 text-base font-bold sm:text-lg"
             >
               {copy.free}
@@ -56,6 +60,8 @@ export default function TelegramCTA() {
             href="https://www.instagram.com/bet_mat._/"
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-id="telegram-instagram"
+            data-analytics-label="Telegram Section Instagram"
             className="flex items-center gap-2 break-all text-center text-sm font-medium text-brand-muted transition-colors hover:text-white"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -65,6 +71,8 @@ export default function TelegramCTA() {
           </Link>
           <Link
             href="mailto:andreasmattheakakis@gmail.com"
+            data-analytics-id="telegram-email"
+            data-analytics-label="Telegram Section Email"
             className="flex items-center gap-2 break-all text-center text-sm font-medium text-brand-muted transition-colors hover:text-white"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useMemo } from 'react'
+import { dispatchAnalyticsEvent } from '@/lib/analyticsClient'
 import { useLanguage } from '@/components/LanguageProvider'
 import { siteCopy } from '@/lib/siteCopy'
 
@@ -103,6 +104,17 @@ export default function PollSection() {
       }
       setVoted(idx)
       localStorage.setItem(`betmat_poll_${poll._id}`, String(idx))
+      dispatchAnalyticsEvent({
+        type: 'poll_vote',
+        path: '/#poll',
+        payload: {
+          analyticsId: 'homepage-poll',
+          pollId: poll._id,
+          optionIndex: idx,
+          optionText: poll.options[idx]?.text,
+          question: poll.question,
+        },
+      })
     } catch (e) {
       setError(e instanceof Error ? e.message : copy.error)
     } finally {

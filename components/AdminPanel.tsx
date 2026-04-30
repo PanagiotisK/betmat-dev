@@ -62,6 +62,8 @@ type SiteContentEditorState = {
   recentTips: string
 }
 
+type SiteContentSection = Exclude<AdminSection, 'posts' | 'polls'>
+
 const initialSiteContentEditors: SiteContentEditorState = {
   tickerItems: '',
   matches: '',
@@ -138,11 +140,11 @@ export default function AdminPanel({ adminUuid }: AdminPanelProps) {
 
   const activePollCount = useMemo(() => polls.filter((poll) => poll.isActive).length, [polls])
 
-  function setSiteEditorValue(section: Exclude<AdminSection, 'posts' | 'polls'>, value: string) {
+  function setSiteEditorValue(section: SiteContentSection, value: string) {
     setSiteEditors((current) => ({ ...current, [section]: value }))
   }
 
-  function parseSiteSection(section: Exclude<AdminSection, 'posts' | 'polls'>) {
+  function parseSiteSection(section: SiteContentSection) {
     const value = JSON.parse(siteEditors[section])
 
     if (!Array.isArray(value)) {
@@ -161,7 +163,7 @@ export default function AdminPanel({ adminUuid }: AdminPanelProps) {
     }
   }
 
-  async function saveSiteSection(section: Exclude<AdminSection, 'posts' | 'polls'>) {
+  async function saveSiteSection(section: SiteContentSection) {
     setBusyAction(`save-${section}`)
     setError(null)
     setSuccess(null)
@@ -305,14 +307,14 @@ export default function AdminPanel({ adminUuid }: AdminPanelProps) {
                 Control <span className="text-brand-gold">Content</span> & <span className="text-brand-blue">Delivery</span>
               </h1>
               <p className="mt-4 max-w-2xl text-sm text-brand-muted md:text-base">
-                Posts, polls, ticker items, live-board matches, stat cards, services, bookmakers and result blocks now live under one admin workspace.
+                Posts, polls and dynamic homepage blocks live here. Monitoring now sits under the dedicated monitor workspace.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <StatCard label="Posts" value={String(posts.length)} accent="gold" />
               <StatCard label="Polls" value={String(polls.length)} accent="blue" />
               <StatCard label="Active Polls" value={String(activePollCount)} accent="green" />
-              <StatCard label="Managed Blocks" value="8" accent="purple" />
+              <StatCard label="Content Blocks" value="4" accent="purple" />
             </div>
           </div>
           {(error || success) && (

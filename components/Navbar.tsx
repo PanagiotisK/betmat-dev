@@ -66,6 +66,8 @@ export default function Navbar() {
             href="https://t.me/betmatfree"
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-id="navbar-free"
+            data-analytics-label="Navbar Free CTA"
             className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-brand-accent/40 hover:text-brand-accent"
           >
             {copy.freeTips}
@@ -74,6 +76,8 @@ export default function Navbar() {
             href="https://t.me/andreasmatt4"
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-id="navbar-vip"
+            data-analytics-label="Navbar VIP CTA"
             className="rounded-full bg-brand-accent px-5 py-3 text-sm font-black text-brand-bg transition-all duration-300 hover:shadow-glow-green"
           >
             {copy.vipAccess}
@@ -123,6 +127,8 @@ export default function Navbar() {
               href="https://t.me/betmatfree"
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-id="mobile-navbar-free"
+              data-analytics-label="Mobile Navbar Free CTA"
               className="w-full text-center py-3 rounded-full border border-white/10 bg-white/[0.03] text-white text-sm font-semibold"
             >
               {copy.freeTips}
@@ -131,6 +137,8 @@ export default function Navbar() {
               href="https://t.me/andreasmatt4"
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-id="mobile-navbar-vip"
+              data-analytics-label="Mobile Navbar VIP CTA"
               className="w-full text-center py-3 rounded-full bg-brand-accent text-brand-bg text-sm font-bold"
             >
               {copy.vipAccess}

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { AnalyticsProvider } from '@/components/AnalyticsProvider'
 import { Inter, Rajdhani } from 'next/font/google'
 import { LanguageProvider } from '@/components/LanguageProvider'
 import { SiteContentProvider } from '@/components/SiteContentProvider'
@@ -47,7 +48,9 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${rajdhani.variable} bg-brand-bg text-white antialiased`}>
         <LanguageProvider>
-          <SiteContentProvider>{children}</SiteContentProvider>
+          <SiteContentProvider>
+            <AnalyticsProvider>{children}</AnalyticsProvider>
+          </SiteContentProvider>
         </LanguageProvider>
       </body>
     </html>

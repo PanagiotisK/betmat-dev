@@ -53,6 +53,8 @@ export default function Hero() {
                 href="https://t.me/andreasmatt4"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-id="hero-vip"
+                data-analytics-label="Hero VIP CTA"
                 className="w-full rounded-full bg-brand-accent px-7 py-4 text-center text-sm font-black uppercase tracking-[0.2em] text-brand-bg transition hover:shadow-glow-green sm:w-auto"
               >
                 {copy.primaryCta}
@@ -61,6 +63,8 @@ export default function Hero() {
                 href="https://t.me/betmatfree"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-id="hero-free"
+                data-analytics-label="Hero Free CTA"
                 className="w-full rounded-full border border-white/10 bg-white/[0.03] px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:border-brand-accent/40 hover:text-brand-accent sm:w-auto"
               >
                 {copy.secondaryCta}

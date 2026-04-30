@@ -34,6 +34,8 @@ export default function RecentTips() {
             href="https://t.me/andreasmatt4"
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-id="recent-tips-cta"
+            data-analytics-label="Recent Tips CTA"
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-bold text-white hover:border-brand-accent/40 hover:text-brand-accent transition-colors"
           >
             {copy.cta}

@@ -27,6 +27,8 @@ export default function Footer() {
                 href="https://www.instagram.com/bet_mat._/"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-id="footer-instagram"
+                data-analytics-label="Footer Instagram"
                 className="w-9 h-9 rounded-full border border-white/8 bg-white/[0.03] flex items-center justify-center text-brand-muted hover:text-white hover:border-brand-accent/40 transition-colors"
                 aria-label="Instagram"
               >
@@ -38,6 +40,8 @@ export default function Footer() {
                 href="https://t.me/andreasmatt4"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-id="footer-telegram-icon"
+                data-analytics-label="Footer Telegram Icon"
                 className="w-9 h-9 rounded-full border border-white/8 bg-white/[0.03] flex items-center justify-center text-brand-muted hover:text-white hover:border-brand-accent/40 transition-colors"
                 aria-label="Telegram"
               >
@@ -77,6 +81,8 @@ export default function Footer() {
                   href="https://t.me/andreasmatt4"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-analytics-id="footer-vip"
+                  data-analytics-label="Footer VIP CTA"
                   className="inline-block px-4 py-2 rounded-full bg-brand-accent text-brand-bg font-semibold hover:shadow-glow-green transition-colors"
                 >
                   {copy.vip}

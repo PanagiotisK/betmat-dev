@@ -51,6 +51,8 @@ export default function Services() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-analytics-id={`services-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                  data-analytics-label={`${s.title} CTA`}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-brand-accent/40 hover:text-brand-accent sm:w-auto"
                 >
                   {copy.cta}
