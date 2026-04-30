@@ -79,7 +79,7 @@ export default function Stats() {
             {copy.description}
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {copy.items.map((s: { value: number; suffix: string; label: string; icon: string; color: string }) => (
             <StatCard key={s.label} {...s} active={active} />
           ))}

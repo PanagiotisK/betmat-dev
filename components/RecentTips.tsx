@@ -44,18 +44,18 @@ export default function RecentTips() {
           {tips.map((t: { sport: string; tag: string; title: string; odds: string; result: 'WIN' | 'LOSS'; date: string }, i: number) => (
             <div
               key={i}
-              className="group flex items-center gap-4 rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent/30 shadow-card"
+              className="group flex flex-col items-start gap-4 rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent/30 shadow-card sm:flex-row sm:items-center"
             >
               <span className="text-2xl shrink-0">{t.sport}</span>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="mb-1 flex flex-wrap items-center gap-2">
                   <span className="text-xs text-brand-muted font-semibold uppercase tracking-wide">{t.tag}</span>
                   <span className="text-xs text-brand-muted/50">·</span>
                   <span className="text-xs text-brand-muted">{t.date}</span>
                 </div>
-                <p className="text-sm font-semibold text-white truncate">{t.title}</p>
+                <p className="text-sm font-semibold text-white sm:truncate">{t.title}</p>
               </div>
-              <div className="flex flex-col items-end gap-1 shrink-0">
+              <div className="flex w-full flex-row items-center justify-between gap-3 shrink-0 sm:w-auto sm:flex-col sm:items-end sm:justify-start sm:gap-1">
                 <span className="text-xs font-bold text-brand-accent">{t.odds}</span>
                 <span className={`text-xs font-black px-2 py-0.5 rounded-full border ${resultStyle[t.result as keyof typeof resultStyle]}`}>
                   {t.result}
@@ -65,7 +65,7 @@ export default function RecentTips() {
           ))}
         </div>
 
-        <div className="mt-10 grid grid-cols-3 gap-4 rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-6 shadow-card">
+        <div className="mt-10 grid grid-cols-1 gap-4 rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-6 shadow-card sm:grid-cols-3">
           {summary.map((s: { label: string; val: string; sub: string }) => (
             <div key={s.label} className="text-center">
               <div className="font-display text-2xl md:text-3xl font-black text-brand-accent">{s.val}</div>

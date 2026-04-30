@@ -11,13 +11,13 @@ export default function Footer() {
   return (
     <footer id="contact" className="relative border-t border-white/8 pt-16 pb-8 px-4 bg-[#121212]">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-10 mb-12">
-          <div className="md:col-span-2">
+        <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2">
             <div className="font-display text-3xl font-black mb-3">
               <span className="text-white">Bet</span>
               <span className="text-brand-accent">Mat</span>
             </div>
-            <p className="text-brand-muted text-sm max-w-xs leading-relaxed mb-5">
+            <p className="mb-5 max-w-sm text-sm leading-relaxed text-brand-muted">
               {copy.description}
               <br />
               <span className="text-white italic">&ldquo;{copy.quote}&rdquo;</span>
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/8 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-brand-muted">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-6 text-center text-xs text-brand-muted lg:flex-row lg:text-left">
           <span>© {new Date().getFullYear()} BetMat. {copy.copyright}</span>
           <span className="text-center">
             {copy.responsible}

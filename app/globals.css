@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -78,4 +79,37 @@ body::before {
 
 .accent-line {
   background: linear-gradient(90deg, transparent 0%, rgba(102, 214, 95, 0.6) 50%, transparent 100%);
+}
+
+.shadow-glow-blue {
+  box-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(102, 214, 95, 0.3)) drop-shadow(0 0 22px rgba(102, 214, 95, 0.16));
+}
+
+.shadow-glow-gold {
+  box-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.18)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+}
+
+.shadow-glow-green {
+  box-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(102, 214, 95, 0.34)) drop-shadow(0 0 24px rgba(102, 214, 95, 0.18));
+}
+
+.shadow-glow-purple {
+  box-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.12)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.06));
+}
+
+@media (max-width: 420px) {
+  .animate-ticker {
+    animation-duration: 38s;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top center, rgba(255, 255, 255, 0.06), transparent 24%),
+      radial-gradient(circle at 78% 18%, rgba(102, 214, 95, 0.1), transparent 14%),
+      linear-gradient(180deg, #151515 0%, #101010 42%, #111111 100%);
+  }
 }

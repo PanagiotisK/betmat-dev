@@ -130,7 +130,7 @@ export default function PollSection() {
             <div className="inline-block w-10 h-10 border-2 border-brand-accent border-t-transparent rounded-full animate-spin" />
           </div>
         ) : poll ? (
-          <div className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-8 shadow-card">
+          <div className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-5 shadow-card sm:p-8">
             <div className="flex items-start gap-3 mb-7">
               <span className="text-3xl">🗳️</span>
               <h3 className="font-display text-xl md:text-2xl font-bold text-white leading-snug">
@@ -168,10 +168,10 @@ export default function PollSection() {
                       />
                     )}
 
-                    <div className="relative z-10 flex items-center justify-between px-5 py-3.5">
-                      <div className="flex items-center gap-3">
+                    <div className="relative z-10 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+                      <div className="flex min-w-0 items-center gap-3">
                         {isVoted && <span className="text-brand-accent font-bold">✓</span>}
-                        <span className={`text-sm font-semibold ${isVoted ? 'text-white' : 'text-brand-muted'}`}>
+                        <span className={`text-sm font-semibold ${isVoted ? 'text-white' : 'text-brand-muted'} break-words`}>
                           {opt.text}
                         </span>
                       </div>
@@ -186,7 +186,7 @@ export default function PollSection() {
               })}
             </div>
 
-            <div className="mt-5 flex items-center justify-between text-xs text-brand-muted">
+            <div className="mt-5 flex flex-col items-start gap-2 text-xs text-brand-muted sm:flex-row sm:items-center sm:justify-between">
               <span>{totalVotes} {copy.totalVotes}</span>
               {!poll.isActive && <span className="text-white font-semibold">{copy.closed}</span>}
               {voted !== null && (

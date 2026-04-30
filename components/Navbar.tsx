@@ -25,21 +25,21 @@ export default function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+      <div className="max-w-7xl mx-auto flex h-18 items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative h-12 w-[138px] overflow-hidden transition-all duration-300 group-hover:scale-[1.02] sm:h-14 sm:w-[164px]">
+          <div className="relative h-10 w-[116px] overflow-hidden transition-all duration-300 group-hover:scale-[1.02] sm:h-12 sm:w-[138px] lg:h-14 lg:w-[164px]">
             <Image
               src="/betmat-logo.png"
               alt="BetMat Logo"
               fill
-              sizes="(min-width: 640px) 164px, 138px"
+              sizes="(min-width: 1024px) 164px, (min-width: 640px) 138px, 116px"
               className="object-contain"
               priority
             />
           </div>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 rounded-full border border-white/8 bg-white/[0.02] px-6 py-3 backdrop-blur-xl">
+        <nav className="hidden lg:flex items-center gap-8 rounded-full border border-white/8 bg-white/[0.02] px-6 py-3 backdrop-blur-xl">
           {copy.navLinks.map((l: { label: string; href: string }) => (
             <Link
               key={l.href}
@@ -52,7 +52,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
             {(['el', 'en'] as const).map((option) => (
               <button
@@ -85,7 +85,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="md:hidden text-white p-1"
+          className="lg:hidden text-white p-1"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={copy.mobileMenuLabel}
         >
@@ -97,7 +97,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-brand-card/95 backdrop-blur-xl border-b border-white/10 px-4 pb-4">
+        <div className="lg:hidden bg-brand-card/95 backdrop-blur-xl border-b border-white/10 px-4 pb-4">
           {copy.navLinks.map((l: { label: string; href: string }) => (
             <Link
               key={l.href}
@@ -125,7 +125,7 @@ export default function Navbar() {
               href="https://t.me/betmatfree"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center py-2 rounded-full border border-white/10 bg-white/[0.03] text-white text-sm font-semibold"
+              className="w-full text-center py-3 rounded-full border border-white/10 bg-white/[0.03] text-white text-sm font-semibold"
             >
               {copy.freeTips}
             </Link>
@@ -133,7 +133,7 @@ export default function Navbar() {
               href="https://t.me/andreasmatt4"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center py-2 rounded-full bg-brand-accent text-brand-bg text-sm font-bold"
+              className="w-full text-center py-3 rounded-full bg-brand-accent text-brand-bg text-sm font-bold"
             >
               {copy.vipAccess}
             </Link>

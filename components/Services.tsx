@@ -23,19 +23,19 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {copy.list.map((s: { icon: string; title: string; description: string; features: string[]; href: string }, index: number) => (
             <div
               key={s.title}
-              className="group relative overflow-hidden rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-7 transition-all duration-500 hover:-translate-y-1 shadow-card"
+              className="group relative overflow-hidden rounded-[26px] border border-white/8 bg-[linear-gradient(180deg,rgba(28,28,28,0.95),rgba(18,18,18,0.98))] p-5 transition-all duration-500 hover:-translate-y-1 shadow-card sm:rounded-[30px] sm:p-7"
             >
                 <div className="absolute inset-x-0 top-0 h-px accent-line opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="mb-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/8 bg-white/[0.03] text-2xl text-brand-accent">
+                <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/8 bg-white/[0.03] text-xl text-brand-accent sm:mb-10 sm:h-14 sm:w-14 sm:text-2xl">
                   {s.icon}
                 </div>
 
                 <div className="mb-6 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-muted">0{index + 1}</div>
-                <h3 className="font-display text-2xl font-bold text-white mb-3">{s.title}</h3>
+                <h3 className="mb-3 font-display text-xl font-bold text-white sm:text-2xl">{s.title}</h3>
                 <p className="text-brand-muted text-sm leading-7 mb-6">{s.description}</p>
 
                 <ul className="mt-auto space-y-2 mb-6">
@@ -51,7 +51,7 @@ export default function Services() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-brand-accent/40 hover:text-brand-accent"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-brand-accent/40 hover:text-brand-accent sm:w-auto"
                 >
                   {copy.cta}
                 </Link>
